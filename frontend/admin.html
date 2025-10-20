@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Tajweed Checker</title>
+    <link rel="stylesheet" href="/static/admin-style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>🕌 Tajweed Admin</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    📊 Dashboard
+                </a>
+                <a href="#users" class="nav-item" data-section="users">
+                    👥 Users
+                </a>
+                <a href="#attempts" class="nav-item" data-section="attempts">
+                    🎤 Attempts
+                </a>
+                <a href="#characters" class="nav-item" data-section="characters">
+                    📝 Characters
+                </a>
+                <a href="#activity" class="nav-item" data-section="activity">
+                    🔔 Activity
+                </a>
+            </nav>
+            <div class="admin-info">
+                <img id="admin-photo" src="" alt="Admin" class="admin-photo">
+                <div>
+                    <p id="admin-name" class="admin-name"></p>
+                    <p id="admin-email" class="admin-email"></p>
+                </div>
+                <button id="admin-logout-btn" class="logout-btn">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <button id="refresh-btn" class="btn btn-icon" title="Refresh">
+                        🔄
+                    </button>
+                    <span id="last-updated" class="last-updated">Last updated: Just now</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="section-dashboard" class="section active">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <p class="stat-label">Total Users</p>
+                            <p class="stat-value" id="stat-total-users">0</p>
+                            <p class="stat-change" id="stat-new-users">+0 today</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🎤</div>
+                        <div class="stat-content">
+                            <p class="stat-label">Total Attempts</p>
+                            <p class="stat-value" id="stat-total-attempts">0</p>
+                            <p class="stat-change" id="stat-attempts-today">+0 today</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <p class="stat-label">Correct</p>
+                            <p class="stat-value" id="stat-correct">0</p>
+                            <p class="stat-change" id="stat-accuracy">0% accuracy</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">❌</div>
+                        <div class="stat-content">
+                            <p class="stat-label">Incorrect</p>
+                            <p class="stat-value" id="stat-incorrect">0</p>
+                            <p class="stat-change">Needs practice</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="card">
+                    <h3>Recent Activity</h3>
+                    <div id="recent-activity-list" class="activity-list">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="section-users" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>All Users</h3>
+                        <input type="text" id="search-users" placeholder="Search users..." class="search-input">
+                    </div>
+                    <div id="users-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Attempts</th>
+                                    <th>Created</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-tbody">
+                                <tr><td colspan="7" class="loading">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <button id="users-prev" class="btn btn-secondary">Previous</button>
+                        <span id="users-page-info">Page 1</span>
+                        <button id="users-next" class="btn btn-secondary">Next</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Attempts Section -->
+            <section id="section-attempts" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>All Pronunciation Attempts</h3>
+                        <input type="text" id="search-attempts" placeholder="Search..." class="search-input">
+                    </div>
+                    <div id="attempts-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Character</th>
+                                    <th>Result</th>
+                                    <th>Confidence</th>
+                                    <th>Timestamp</th>
+                                    <th>Audio</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attempts-tbody">
+                                <tr><td colspan="6" class="loading">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <button id="attempts-prev" class="btn btn-secondary">Previous</button>
+                        <span id="attempts-page-info">Page 1</span>
+                        <button id="attempts-next" class="btn btn-secondary">Next</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Characters Section -->
+            <section id="section-characters" class="section">
+                <div class="card">
+                    <h3>Character Statistics</h3>
+                    <div id="character-stats-grid" class="character-stats-grid">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activity Section -->
+            <section id="section-activity" class="section">
+                <div class="card">
+                    <h3>User Activity</h3>
+                    <div id="activity-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Total Attempts</th>
+                                    <th>Correct</th>
+                                    <th>Accuracy</th>
+                                    <th>Last Activity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activity-tbody">
+                                <tr><td colspan="5" class="loading">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- User Detail Modal -->
+    <div id="user-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>User Details</h2>
+            <div id="user-detail-content">
+                <p class="loading">Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/static/admin-app.js"></script>
+</body>
+</html>
